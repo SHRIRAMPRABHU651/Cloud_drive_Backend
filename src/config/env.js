@@ -31,6 +31,10 @@ export const config = {
   
   // CORS
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
+  // Support multiple origins (comma-separated)
+  allowedOrigins: process.env.FRONTEND_URL 
+    ? process.env.FRONTEND_URL.split(',').map(url => url.trim())
+    : ['http://localhost:5173', 'http://localhost:3000'],
 };
 
 // Validate critical environment variables

@@ -12,11 +12,34 @@ import shareRoutes from './routes/share.routes.js';
 const app = express();
 
 // CORS Configuration
-// Allow requests from frontend
+// Allow requests from frontend (supports multiple origins)
 app.use(
   cors({
-    origin: config.frontendUrl,
+    origin: function (origin, callback) {
+      // Allow requests with no origin (like mobile apps, Postman, curl, etc.)
+      if (!origin) return callback(null, true);
+      
+      // In development mode, allow all origins
+      if (config.nodeEnv === 'development') {
+        return callback(null, true);
+      }
+      
+      // Check if origin is in allowed origins list
+      if (config.allowedOrigins.indexOf(origin) !== -1) {
+        return callback(null, true);
+      }
+      
+      // Check if origin is a Vercel preview deployment
+      if (origin.includes('vercel.app')) {
+        return callback(null, true);
+      }
+      
+      // Origin not allowed
+      callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 

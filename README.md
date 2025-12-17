@@ -80,6 +80,17 @@ backend/
    ```
 
 4. **Configure environment variables:**
+   
+   **Quick Setup:** Run the setup script:
+   ```bash
+   # On Unix/Mac
+   bash ../setup-env.sh
+   
+   # On Windows
+   ..\setup-env.bat
+   ```
+   
+   Or manually create `.env`:
    ```env
    PORT=5000
    NODE_ENV=development
@@ -87,7 +98,8 @@ backend/
    JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
    MAX_FILE_SIZE=10485760
    ALLOWED_MIME_TYPES=application/pdf,image/jpeg,image/png,image/gif,image/webp,text/csv,text/plain
-   FRONTEND_URL=http://localhost:5173
+   # Multiple origins supported (comma-separated)
+   FRONTEND_URL=http://localhost:5173,http://localhost:3000
    ```
 
 ## 🚀 Running the Server
@@ -222,6 +234,25 @@ curl -X POST http://localhost:5000/api/auth/login \
 
 ## 🌐 Deployment
 
+### New: Improved CORS Configuration ✨
+
+The backend now supports **multiple origins** with enhanced security:
+
+**Development Mode** (`NODE_ENV=development`):
+- ✅ Allows ALL origins for easy development
+- ✅ No CORS errors during local development
+
+**Production Mode** (`NODE_ENV=production`):
+- ✅ Only allows origins specified in `FRONTEND_URL`
+- ✅ Secure by default
+- ✅ Supports multiple domains (comma-separated)
+
+**Example:**
+```env
+# Multiple production domains
+FRONTEND_URL=https://mydrive.com,https://www.mydrive.com,https://app.mydrive.com
+```
+
 ### Environment Variables for Production
 
 1. **MongoDB Atlas:**
@@ -234,22 +265,29 @@ curl -X POST http://localhost:5000/api/auth/login \
    - Update `JWT_SECRET`
 
 3. **CORS:**
-   - Update `FRONTEND_URL` to production frontend URL
+   - Update `FRONTEND_URL` with ALL frontend URLs (comma-separated)
+   - Set `NODE_ENV=production`
+
+### Quick Deployment Guide
+
+📖 **See `DEPLOYMENT_GUIDE.md` for complete instructions**
 
 ### Deployment Platforms
 
 - **Render:** Connect GitHub repo, set environment variables
-- **Railway:** Similar to Render
+- **Railway:** Similar to Render  
 - **Heroku:** Use Heroku CLI or dashboard
+- **Vercel:** Serverless functions (with limitations)
 
 ### Important Production Notes
 
-- Never commit `.env` file
-- Use strong JWT secret
-- Enable HTTPS
-- Set appropriate CORS origins
-- Monitor file storage usage
-- Set up database backups
+- ✅ Never commit `.env` file
+- ✅ Use strong JWT secret (32+ characters)
+- ✅ Enable HTTPS
+- ✅ Add ALL frontend URLs to `FRONTEND_URL`
+- ✅ Set `NODE_ENV=production`
+- ✅ Monitor file storage usage
+- ✅ Set up database backups
 
 ## 🐛 Troubleshooting
 
